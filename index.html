@@ -13,7 +13,7 @@
     .stage { position: relative; width: 1440px; height: 900px; margin: 0 auto; background: #f7f8fa; overflow: hidden; }
     header {
       position: absolute; left: 0; top: 0; width: 1440px; height: 136px;
-      background: #fff;
+      background: #fff; z-index: 4;
     }
     header::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #e4e8ee;
@@ -31,6 +31,7 @@
     }
     nav {
       position: absolute; left: 0; top: 137px; width: 1440px; height: 42px; background: #fff;
+      z-index: 5;
     }
     nav::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #e4e8ee;
@@ -48,7 +49,7 @@
     nav button.active { color: #054a76; font-weight: 700; border-bottom: 2px solid #fbae42; }
     nav button:not(.active) { color: #5b6775; font-weight: 400; }
     nav button:focus-visible { outline: 2px solid #054a76; outline-offset: 2px; }
-    main { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; }
+    main { position: absolute; left: 0; top: 0; width: 1440px; height: auto; min-height: 900px; z-index: 1; }
     .cards { position: absolute; left: 28px; top: 197px; width: 1384px; height: 79px; display: flex; flex-direction: row; gap: 12px; }
     .card {
       width: 337px; height: 79px; background: #fff; border: 1px solid #e4e8ee; border-radius: 8px;
@@ -191,6 +192,7 @@
         pages.forEach((page) => page.classList.remove("active"));
         button.classList.add("active");
         document.getElementById(button.dataset.page).classList.add("active");
+        window.scrollTo(0, 0);
       });
     });
   </script>
